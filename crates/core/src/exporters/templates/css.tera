@@ -1,0 +1,7 @@
+{% for s in sprites %}.{{ s.safe_name }} {
+    background-image: url('{{ image_name }}');
+    background-position: -{{ s.x }}px -{{ s.y }}px;
+    width: {{ s.width }}px;
+    height: {{ s.height }}px;
+}
+{% endfor %}

@@ -1,0 +1,16 @@
+[gd_resource type="SpriteFrames" load_steps={{ load_steps }} format=2]
+
+[ext_resource path="res://{{ image_name }}" type="Texture" id=1]
+
+{% for res in sub_resources %}[sub_resource type="AtlasTexture" id={{ res.id }}]
+atlas = ExtResource( 1 )
+region = Rect2( {{ res.region_x }}, {{ res.region_y }}, {{ res.region_w }}, {{ res.region_h }} )
+{% if res.trimmed %}margin = Rect2( {{ res.margin_x }}, {{ res.margin_y }}, {{ res.margin_w }}, {{ res.margin_h }} )
+{% endif %}
+{% endfor %}[resource]
+animations = [ {
+"frames": [ {% for res in sub_resources %}SubResource( {{ res.id }} ){% if not loop.last %}, {% endif %}{% endfor %} ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]

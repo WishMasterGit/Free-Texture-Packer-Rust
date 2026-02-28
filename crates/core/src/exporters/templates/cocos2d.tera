@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>frames</key>
+    <dict>
+{% for s in sprites %}        <key>{{ s.name }}</key>
+        <dict>
+            <key>frame</key>
+            <string>{{ '{{' }}{{ s.frame_x }},{{ s.frame_y }}},{{ '{' }}{{ s.frame_w }},{{ s.frame_h }}{{ '}}' }}</string>
+            <key>offset</key>
+            <string>{{ '{' }}{{ s.offset_x }},{{ s.offset_y }}}</string>
+            <key>rotated</key>
+            <{{ s.rotated }}/>
+            <key>sourceColorRect</key>
+            <string>{{ '{{' }}{{ s.scr_x }},{{ s.scr_y }}},{{ '{' }}{{ s.scr_w }},{{ s.scr_h }}{{ '}}' }}</string>
+            <key>sourceSize</key>
+            <string>{{ '{' }}{{ s.source_w }},{{ s.source_h }}}</string>
+        </dict>
+{% endfor %}    </dict>
+    <key>metadata</key>
+    <dict>
+        <key>realTextureFileName</key>
+        <string>{{ image_name }}</string>
+        <key>size</key>
+        <string>{{ '{' }}{{ width }},{{ height }}}</string>
+        <key>textureFileName</key>
+        <string>{{ image_name }}</string>
+    </dict>
+</dict>
+</plist>

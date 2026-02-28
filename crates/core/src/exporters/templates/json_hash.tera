@@ -1,0 +1,20 @@
+{
+  "frames": {
+{% for name, entry in frames %}    {{ name | json_encode }}: {
+      "frame": { "x": {{ entry.frame.x }}, "y": {{ entry.frame.y }}, "w": {{ entry.frame.w }}, "h": {{ entry.frame.h }} },
+      "rotated": {{ entry.rotated }},
+      "trimmed": {{ entry.trimmed }},
+      "spriteSourceSize": { "x": {{ entry.sprite_source_size.x }}, "y": {{ entry.sprite_source_size.y }}, "w": {{ entry.sprite_source_size.w }}, "h": {{ entry.sprite_source_size.h }} },
+      "sourceSize": { "w": {{ entry.source_size.w }}, "h": {{ entry.source_size.h }} },
+      "pivot": { "x": 0.5, "y": 0.5 }
+    }{% if not loop.last %},{% endif %}
+{% endfor %}  },
+  "meta": {
+    "app": {{ meta.app | json_encode }},
+    "version": {{ meta.version | json_encode }},
+    "image": {{ meta.image | json_encode }},
+    "format": {{ meta.format | json_encode }},
+    "size": { "w": {{ meta.size.w }}, "h": {{ meta.size.h }} },
+    "scale": {{ meta.scale | json_encode }}
+  }
+}

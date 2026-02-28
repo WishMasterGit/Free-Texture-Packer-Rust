@@ -1,0 +1,24 @@
+{
+  "textures": [
+{% for tex in textures %}    {
+      "image": {{ tex.image | json_encode }},
+      "format": {{ tex.format | json_encode }},
+      "size": { "w": {{ tex.size.w }}, "h": {{ tex.size.h }} },
+      "scale": {{ tex.scale }},
+      "frames": [
+{% for f in tex.frames %}        {
+          "filename": {{ f.filename | json_encode }},
+          "rotated": {{ f.rotated }},
+          "trimmed": {{ f.trimmed }},
+          "sourceSize": { "w": {{ f.source_size.w }}, "h": {{ f.source_size.h }} },
+          "spriteSourceSize": { "x": {{ f.sprite_source_size.x }}, "y": {{ f.sprite_source_size.y }}, "w": {{ f.sprite_source_size.w }}, "h": {{ f.sprite_source_size.h }} },
+          "frame": { "x": {{ f.frame.x }}, "y": {{ f.frame.y }}, "w": {{ f.frame.w }}, "h": {{ f.frame.h }} }
+        }{% if not loop.last %},{% endif %}
+{% endfor %}      ]
+    }{% if not loop.last %},{% endif %}
+{% endfor %}  ],
+  "meta": {
+    "app": {{ app | json_encode }},
+    "version": {{ version | json_encode }}
+  }
+}

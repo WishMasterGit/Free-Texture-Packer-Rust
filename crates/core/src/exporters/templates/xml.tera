@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="{{ image_path }}" width="{{ width }}" height="{{ height }}">
+{% for s in sprites %}    <SubTexture name="{{ s.name }}" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.width }}" height="{{ s.height }}"{% if s.rotated %} rotated="true"{% endif %}{% if s.trimmed %} trimmed="true" frameX="{{ s.frame_x }}" frameY="{{ s.frame_y }}" frameWidth="{{ s.frame_width }}" frameHeight="{{ s.frame_height }}"{% endif %}/>
+{% endfor %}</TextureAtlas>
